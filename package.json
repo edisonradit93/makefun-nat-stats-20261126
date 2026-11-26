@@ -1,0 +1,11 @@
+{
+  "name": "aurelia-statistical-office",
+  "version": "1.0.0",
+  "description": "Aurelia Statistical Office (ASO) — Authoritative, offline-first National Statistics Portal.",
+  "type": "module",
+  "scripts": {
+    "build": "node main.ts",
+    "check": "node --check app/data.js && node --check app/charts.js && node --check app/app.js"
+  },
+  "license": "MIT"
+}

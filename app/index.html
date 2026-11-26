@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelia Statistical Office (ASO) — Official National Statistics Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to statistical indicators</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-group">
+        <div class="crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36">
+            <rect x="2" y="2" width="32" height="32" rx="6" fill="#0f4c81"></rect>
+            <path d="M9 25 L14 17 L19 20 L27 10" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="27" cy="10" r="2.5" fill="#34d399"></circle>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-eyebrow">REPUBLIC OF AURELIA · OFFICIAL NATIONAL STATISTICS</p>
+          <h1 class="brand-title">Aurelia Statistical Office <span class="brand-abbr">(ASO)</span></h1>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <span class="meta-pill" id="release-cycle-badge">Release Cycle 2026-Q3</span>
+        <button type="button" class="btn btn-outline" id="open-methodology-btn">Methodology &amp; Standards</button>
+      </div>
+    </div>
+
+    <div class="ticker-bar" aria-label="Release calendar ticker">
+      <div class="container ticker-inner" id="release-ticker"></div>
+    </div>
+
+    <nav class="topic-nav" aria-label="Statistical Domains">
+      <div class="container topic-pills" id="topic-pills"></div>
+    </nav>
+  </header>
+
+  <main class="container main-content" id="main-content">
+    <section class="control-strip" aria-label="Filter controls">
+      <div class="control-summary">
+        <h2 class="section-title" id="active-topic-title">Overview</h2>
+        <p class="section-subtitle" id="active-topic-summary"></p>
+      </div>
+      <div class="control-actions">
+        <div class="control-group">
+          <span class="control-label">Time Horizon</span>
+          <div class="segmented" id="horizon-switcher" role="group" aria-label="Time horizon"></div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="region-select">Territory Filter</label>
+          <select id="region-select" class="select-input"></select>
+        </div>
+        <button type="button" class="btn btn-ghost hidden" id="reset-filters-btn">Reset to National</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpi-grid" aria-label="Headline indicators"></section>
+
+    <section class="analytics-primary">
+      <article class="card chart-card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Macroeconomic Trajectory</h3>
+            <p class="card-subtitle" id="macro-chart-subtitle">Quarterly indicators across selected horizon</p>
+          </div>
+          <div class="series-toggles" id="series-toggles"></div>
+        </div>
+        <div class="chart-tooltip-bar" id="macro-tooltip" aria-live="polite"></div>
+        <div class="chart-stage" id="macro-chart-container"></div>
+      </article>
+
+      <article class="card map-card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">12-Territory Hex Map</h3>
+            <p class="card-subtitle" id="hex-map-subtitle">Click a territory tile to filter portal</p>
+          </div>
+          <select id="map-metric-select" class="select-input select-compact" aria-label="Map indicator">
+            <option value="gdpGrowth">Real GDP Growth (%)</option>
+            <option value="cpiInflation">CPI Inflation (%)</option>
+            <option value="unemployment">ILO Unemployment (%)</option>
+            <option value="cleanPower">Clean Power Share (%)</option>
+            <option value="populationM">Population (M)</option>
+          </select>
+        </div>
+        <div class="map-stage" id="hex-map-container"></div>
+        <div class="map-legend" id="hex-map-legend" aria-label="Hex map color scale"></div>
+        <div class="territory-readout" id="territory-readout"></div>
+      </article>
+    </section>
+
+    <section class="analytics-secondary">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Population Structure</h3>
+            <p class="card-subtitle" id="pyramid-subtitle">Age cohort distribution (thousands)</p>
+          </div>
+          <span class="badge-chip" id="median-age-badge">Median Age 40.3</span>
+        </div>
+        <div class="chart-stage" id="pyramid-container"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="mix-panel-title">CPI Basket &amp; Clean Power Mix</h3>
+            <p class="card-subtitle" id="mix-panel-subtitle">Annual price drivers and electricity generation shares</p>
+          </div>
+          <div class="segmented segmented-sm" id="mix-mode-switcher" role="group" aria-label="Breakdown mode">
+            <button type="button" class="seg-btn is-active" data-mix="energy">Energy Mix</button>
+            <button type="button" class="seg-btn" data-mix="cpi">CPI Basket</button>
+          </div>
+        </div>
+        <div class="chart-stage" id="mix-bars-container"></div>
+      </article>
+    </section>
+
+    <section class="card table-card" aria-label="Statistical Releases Catalog">
+      <div class="card-header table-header">
+        <div>
+          <h3 class="card-title">Statistical Releases &amp; Microdata Catalog</h3>
+          <p class="card-subtitle" id="table-count-label">12 official releases</p>
+        </div>
+        <div class="table-controls">
+          <input type="search" id="release-search" class="text-input" placeholder="Search code, title, or topic..." aria-label="Search statistical releases">
+          <select id="release-status-filter" class="select-input" aria-label="Filter by release status">
+            <option value="all">All Statuses</option>
+            <option value="Published">Published</option>
+            <option value="Provisional">Provisional</option>
+          </select>
+          <button type="button" class="btn btn-outline" id="export-csv-btn">Export CSV</button>
+          <button type="button" class="btn btn-outline" id="export-json-btn">Export JSON</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th><button type="button" class="sort-btn" data-sort="code">Code</button></th>
+              <th><button type="button" class="sort-btn" data-sort="title">Release Title</button></th>
+              <th><button type="button" class="sort-btn" data-sort="topic">Domain</button></th>
+              <th><button type="button" class="sort-btn" data-sort="period">Period</button></th>
+              <th><button type="button" class="sort-btn" data-sort="published">Published</button></th>
+              <th><button type="button" class="sort-btn" data-sort="headlineValue">Headline</button></th>
+              <th><button type="button" class="sort-btn" data-sort="status">Status</button></th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="releases-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Aurelia Statistical Office (ASO) · Chain-Linked Volume Base 2021 = 100 · Offline Static Edition</p>
+      <p>Next Scheduled Release: 2026-12-10 · Labour Productivity Flash (Q3)</p>
+    </div>
+  </footer>
+
+  <aside class="drawer-backdrop hidden" id="methodology-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="brand-eyebrow" id="drawer-code">ASO-METH</p>
+          <h2 id="drawer-title">Statistical Methodology</h2>
+        </div>
+        <button type="button" class="btn btn-ghost" id="close-methodology-btn" aria-label="Close methodology drawer">Close</button>
+      </div>
+      <div class="drawer-tabs" id="drawer-tabs"></div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
